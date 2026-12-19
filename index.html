@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEGUZMAN CONTROL</title>
+<style>
+:root{--bg:#1b1914;--panel:#2b281f;--line:#62583d;--txt:#eee7d7;--muted:#b9ad91;--cyan:#bda568;--blue:#a58b55;--green:#a6ad83;--red:#c98773}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 8%,#393322 0,transparent 34%),radial-gradient(ellipse at 88% 82%,#302b20 0,transparent 32%),var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}.app{max-width:1250px;margin:auto;padding:25px 18px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}.brand{display:flex;align-items:center;gap:12px}.logo{width:47px;height:47px;border-radius:14px;background:linear-gradient(135deg,#cbb77e,#9b8350);display:grid;place-items:center;color:#07111e;font-weight:900;font-size:22px}.brand h1{font-size:18px;margin:0;letter-spacing:1px}.brand p{font-size:10px;color:var(--muted);margin:5px 0 0}.mode{font-size:11px;color:var(--green);background:#102b24;border:1px solid #285d49;padding:8px 12px;border-radius:30px}.hero{margin-bottom:20px}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:2px}.hero h2{font-size:25px;margin:8px 0}.hero p{color:var(--muted);font-size:12px;margin:0}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat,.panel{background:linear-gradient(145deg,#302c22,#27241d);border:1px solid var(--line);border-radius:17px}.stat{padding:17px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.ico{width:29px;height:29px;border-radius:9px;background:#49412d;color:var(--cyan);display:grid;place-items:center}.stat strong{display:block;font-size:27px;margin:13px 0 5px}.stat small{color:var(--muted);font-size:10px}.layout{display:grid;grid-template-columns:1fr;gap:15px}.panel{padding:18px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.head h3{font-size:14px;margin:0}.head p{font-size:10px;color:var(--muted);margin:5px 0 0}.search{width:190px;background:#1b1a15;border:1px solid #514a35;color:var(--txt);border-radius:10px;padding:10px;font:inherit;font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:right;color:var(--muted);font-size:10px;font-weight:normal;padding:12px 9px;border-bottom:1px solid var(--line)}td{padding:14px 9px;border-bottom:1px solid #20334e;font-size:11px}tr:last-child td{border:0}.name{font-weight:bold;font-size:12px}.sub{font-size:10px;color:var(--muted);margin-top:5px}.network{display:inline-block;padding:6px 9px;border-radius:8px;background:#49412d;color:#e4d2a1;font-size:10px}.meter{min-width:135px}.metertext{font-size:10px;color:var(--muted)}.bar{height:6px;background:#514a35;border-radius:20px;overflow:hidden;margin-top:7px}.bar i{height:100%;display:block;background:linear-gradient(90deg,#9d8240,#d7bd72)}.state{color:var(--green);font-size:10px}.state.off{color:var(--red)}.edit{background:#203957;color:#e7f1ff;border:1px solid #385778;padding:7px 10px;border-radius:8px;font-size:10px;cursor:pointer}.side{display:flex;flex-direction:column;gap:15px}.form label{display:block;font-size:10px;color:var(--muted);margin:12px 0 6px}.form input,.form select{width:100%;background:#1b1a15;border:1px solid #514a35;color:var(--txt);border-radius:9px;padding:10px;font:inherit;font-size:11px}.btn{width:100%;margin-top:15px;padding:11px;border:0;border-radius:10px;background:linear-gradient(135deg,#cbb77e,#a58d58);color:#07111e;font-weight:bold;cursor:pointer}.tip{font-size:10px;color:#d8c69f;background:#2b261c;border:1px solid #55472e;padding:12px;border-radius:11px;line-height:1.9}.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px}.footer{text-align:center;color:#5e7391;font-size:10px;margin:22px 0}.modalbg{display:none;position:fixed;inset:0;background:#030711cc;align-items:center;justify-content:center;padding:15px}.modalbg.show{display:flex}.modal{width:min(440px,100%);background:#14243b;border:1px solid #38516f;border-radius:17px;padding:20px}.modal h3{font-size:15px;margin:0 0 12px}.modal label{display:block;color:var(--muted);font-size:10px;margin:11px 0 6px}.modal input,.modal select{width:100%;background:#1b1a15;border:1px solid #514a35;color:var(--txt);border-radius:9px;padding:10px;font:inherit;font-size:11px}.modalbuttons{display:flex;gap:8px;margin-top:16px}.modalbuttons button{flex:1;padding:10px;border-radius:9px;border:0;cursor:pointer}.save{background:linear-gradient(135deg,#cbb77e,#a58d58);font-weight:bold}.cancel{background:#263a57;color:white}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:600px){.app{padding:16px 12px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:13px}.stat strong{font-size:22px}.side{display:flex}.top{align-items:flex-start}.hero h2{font-size:21px}.head{align-items:flex-start;flex-direction:column}.search{width:100%}}
+
+.support{margin-top:18px;background:linear-gradient(145deg,#302c22,#27241d);border:1px solid var(--line);border-radius:17px;padding:18px}
+.support-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+.support-head h3{font-size:14px;margin:0}.support-head p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.support-card{display:flex;flex-direction:column;gap:10px;min-height:145px;padding:15px;border:1px solid #2b4565;border-radius:13px;background:linear-gradient(145deg,#1a304e,#101d31);text-decoration:none;color:var(--txt);transition:.2s}
+.support-card:hover{border-color:var(--cyan);transform:translateY(-2px);background:linear-gradient(145deg,#203b5e,#14243b)}
+.support-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#49412d;color:var(--cyan);font-size:17px}
+.support-card strong{font-size:12px}.support-card small{font-size:10px;color:var(--muted);line-height:1.8}
+.support-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
+.support-links span{font-size:10px;color:#b9d9ff;border:1px solid #365475;border-radius:7px;padding:5px 8px}
+@media(max-width:700px){.support-grid{grid-template-columns:1fr}.support-card{min-height:unset}.support-head{align-items:flex-start;flex-direction:column}}
+
+/* Warm neutral / mustard menu */
+.menu-toggle{order:3;display:flex;flex-direction:column;justify-content:center;gap:5px;width:43px;height:43px;border:1px solid #65583a;border-radius:12px;background:#302b1e;cursor:pointer;padding:10px;flex-shrink:0}
+.menu-toggle span{display:block;width:100%;height:2px;border-radius:4px;background:#d7bd72}
+.top{gap:14px}
+.drawer-shade{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:1000;opacity:0;visibility:hidden;transition:.25s}
+.drawer{position:fixed;z-index:1001;top:0;right:0;width:min(410px,90vw);height:100dvh;overflow-y:auto;padding:24px 20px 30px;background:linear-gradient(160deg,#302d23,#1e1d17);border-left:1px solid #65583a;box-shadow:-18px 0 55px #0008;transform:translateX(105%);transition:transform .28s ease}
+.drawer-open .drawer-shade{opacity:1;visibility:visible}
+.drawer-open .drawer{transform:translateX(0)}
+.drawer-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid #514a35;margin-bottom:14px}
+.drawer-kicker{font-size:9px;letter-spacing:2px;color:#d7bd72}
+.drawer-top h3{font-size:20px;margin:8px 0 4px;color:#f2eee2}
+.drawer-top p{font-size:11px;color:#b8ae96;margin:0}
+.drawer-close{width:35px;height:35px;border:1px solid #65583a;border-radius:10px;background:#403a29;color:#e8d49a;font-size:23px;cursor:pointer}
+.drawer-item{display:flex;align-items:center;gap:12px;padding:14px 12px;margin:9px 0;border:1px solid #514a35;border-radius:13px;background:#29271f;color:#f2eee2;text-decoration:none;transition:.2s}
+.drawer-item:hover{border-color:#c5a653;background:#363122}
+.drawer-symbol{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#49412d;color:#e0c477;font-size:16px;flex-shrink:0}
+.drawer-item span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:5px}
+.drawer-item strong{font-size:12px;font-weight:700;direction:ltr;text-align:right}
+.drawer-item small{font-size:10px;color:#b8ae96}
+.drawer-item b{color:#d7bd72;font-size:15px}
+.faq-area{margin-top:22px;padding-top:18px;border-top:1px solid #514a35}
+.faq-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.faq-heading strong{font-size:13px;color:#f2eee2}
+.faq-heading small{font-size:10px;color:#b8ae96}
+.faq-item{border:1px solid #514a35;border-radius:11px;background:#25231c;margin:8px 0;overflow:hidden}
+.faq-question{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:right;padding:12px;border:0;background:transparent;color:#ead9aa;font:inherit;font-size:11px;cursor:pointer}
+.faq-answer{display:none;padding:0 12px 13px;color:#c9c0aa;font-size:11px;line-height:2;white-space:pre-wrap}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
+.drawer-contact{margin-top:22px;padding:15px;border:1px solid #65583a;border-radius:13px;background:#302b1e}
+.drawer-contact>a{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#e9dfc6;text-decoration:none;font-size:11px}
+.drawer-contact>a span{color:#d7bd72;direction:ltr}
+@media(max-width:600px){.menu-toggle{width:39px;height:39px}.drawer{padding:20px 16px 26px}.top{flex-wrap:wrap}}
+
+
+/* Personal, warm studio finish */
+.panel,.stat,.drawer,.drawer-contact{box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.panel,.stat{border-color:#514a38}
+.logo{color:#292317;box-shadow:inset 0 1px 0 #f2e3b5,2px 3px 0 rgba(0,0,0,.18);transform:rotate(-2deg)}
+.menu-toggle{border-color:#766747;background:#302b20;box-shadow:2px 3px 0 rgba(0,0,0,.18);transform:rotate(-1deg)}
+.drawer-item{border-color:#5b523b;box-shadow:1px 2px 0 rgba(0,0,0,.12)}
+.drawer-contact{background:linear-gradient(135deg,#302c21,#28251d);border-color:#766747}
+.drawer-contact>a{align-items:center}
+.contact-platform{display:flex;align-items:center;gap:9px;color:#e9dfc6!important;direction:ltr}
+.contact-platform small{direction:rtl;color:#cbb77e;font-size:10px;border:1px solid #665a3c;border-radius:20px;padding:3px 8px}
+.creator-signature{display:flex;flex-direction:column;align-items:center;gap:3px;margin:13px auto 0;color:#9e947d}
+.creator-signature span{font-size:9px;letter-spacing:1.4px;text-transform:uppercase}
+.creator-signature strong{font-family:"Segoe Script","Brush Script MT",cursive;font-size:25px;font-style:italic;font-weight:700;letter-spacing:1px;color:#cbb77e;transform:rotate(-5deg);text-shadow:1px 2px 0 #17150f}
+.creator-signature i{font-size:8px;font-style:normal;letter-spacing:3px;color:#8f815e}
+
+
+/* Mobile viewport and drawer overflow fix */
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+.app { width:100%; min-width:0; }
+.tablewrap { width:100%; max-width:100%; overflow-x:auto; }
+.drawer {
+  width:410px;
+  max-width:100vw;
+  right:0;
+  left:auto;
+  height:100vh;
+  height:100dvh;
+  box-sizing:border-box;
+  transform:translateX(100%);
+}
+.drawer-open .drawer { transform:translateX(0); }
+@media (max-width:600px) {
+  .app { padding:14px 10px; }
+  .top { width:100%; min-width:0; gap:10px; }
+  .brand { min-width:0; gap:8px; }
+  .brand h1 { font-size:15px; letter-spacing:.3px; }
+  .brand p { font-size:9px; }
+  .mode { font-size:9px; padding:6px 8px; }
+  .menu-toggle { order:0; }
+  .drawer { width:100vw; max-width:100%; padding:20px 18px 28px; }
+  .drawer-top, .drawer-item, .drawer-contact { max-width:100%; }
+  .drawer-item strong { white-space:normal; }
+  .drawer-contact>a { flex-wrap:wrap; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+
+/* Responsive mobile repair */
+@media (max-width: 600px) {
+  html, body { overflow-x: hidden; }
+  .app { width: 100%; max-width: 100%; padding: 14px 12px 22px; }
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .brand { flex:1 1 auto; min-width:0; }
+  .brand h1 { font-size:14px; white-space:nowrap; }
+  .brand p { font-size:8px; }
+  .mode { flex:0 0 auto; margin-inline-start:auto; }
+  .hero { margin-top:24px; }
+  .hero h2 { font-size:21px; line-height:1.6; }
+  .hero p { line-height:2; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .stat { min-width:0; padding:13px 11px; }
+  .stathead { gap:5px; }
+  .stat strong { font-size:23px; }
+  .panel { min-width:0; padding:14px 11px; }
+  .head { align-items:stretch; }
+  .search { width:100%; min-width:0; }
+  .tablewrap { overflow:visible; }
+  table { display:block; width:100%; min-width:0; }
+  thead { display:none; }
+  tbody { display:grid; gap:10px; }
+  tbody tr { display:grid; grid-template-columns:1fr 1fr; gap:9px 12px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#211f18; }
+  tbody td { display:block; min-width:0; padding:4px 0; border:0; overflow-wrap:anywhere; }
+  tbody td:first-child { grid-column:1 / -1; border-bottom:1px solid var(--line); padding-bottom:9px; }
+  tbody td:nth-child(2)::before { content:'نوع شبکه'; display:block; color:var(--muted); font-size:9px; margin-bottom:5px; }
+  tbody td:nth-child(3)::before { content:'مصرف‌شده / حجم کل'; display:block; color:var(--muted); font-size:9px; margin-bottom:5px; }
+  tbody td:nth-child(4)::before { content:'وضعیت'; display:block; color:var(--muted); font-size:9px; margin-bottom:5px; }
+  .meter { min-width:0; }
+  .bar { max-width:100%; }
+  .footer { line-height:1.8; }
+  .creator-signature { padding-bottom:8px; }
+}
+
+
+/* Final Android/mobile compatibility fixes */
+.menu-toggle {
+  position: relative;
+  z-index: 1002;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.drawer-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+.drawer {
+  z-index: 1001;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  visibility: hidden;
+  pointer-events: none;
+}
+.drawer-open .drawer-shade {
+  pointer-events: auto;
+}
+.drawer-open .drawer {
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (max-width: 600px) {
+  .tablewrap {
+    width: 100%;
+    overflow: visible !important;
+  }
+  .tablewrap table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .tablewrap thead {
+    display: none !important;
+  }
+  .tablewrap tbody {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+  .tablewrap tbody tr {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    gap: 10px 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #211f18;
+  }
+  .tablewrap tbody td {
+    display: block !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    padding: 4px 0;
+    border: 0 !important;
+  }
+  .tablewrap tbody td:first-child {
+    display: block !important;
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line) !important;
+    padding-bottom: 10px;
+  }
+  .tablewrap .name,
+  .tablewrap .sub {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .tablewrap .name {
+    color: var(--txt);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .tablewrap .sub {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+  .tablewrap tbody td:nth-child(2)::before {
+    content: "نوع شبکه";
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+  .tablewrap tbody td:nth-child(3)::before {
+    content: "مصرف‌شده / حجم کل";
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+  .tablewrap tbody td:nth-child(4)::before {
+    content: "وضعیت";
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+}
+
+
+/* No-JavaScript fallback for Android HTML Viewer */
+.menu-check {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.menu-toggle { display:flex; cursor:pointer; }
+.drawer-close { display:grid; place-items:center; cursor:pointer; }
+#menuCheck:checked ~ header .menu-toggle { outline: 1px solid #d7bd72; }
+#menuCheck:checked ~ .drawer-shade {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#menuCheck:checked ~ .drawer {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+
+/* Keep customer cards readable on narrow screens even without scripts */
+@media (max-width:600px) {
+  #rows:empty::after { content:"هنوز مشتری‌ای اضافه نشده است."; color:var(--muted); }
+}
+
+</style></head>
+<body><main class="app"><input type="checkbox" id="menuCheck" class="menu-check" aria-label="باز کردن منو">
+<header class="top"><label class="menu-toggle" id="menuToggle" for="menuCheck" aria-label="Open menu" role="button" tabindex="0"><span></span><span></span><span></span></label><div class="brand"><div class="logo">D</div><div><h1>DEGUZMAN <span style="color:var(--cyan)">CONTROL</span></h1><p>WIREGUARD SERVICE MANAGEMENT</p></div></div><span class="mode">● SERVICE OVERVIEW</span></header>
+<section class="hero"><div class="eyebrow">CONTROL CENTER / 01</div><h2>مدیریت سرویس‌ها</h2><p>نمای کلی مشتریان، حجم اختصاص‌یافته و مصرف ثبت‌شده</p></section>
+<section class="stats">
+ <div class="stat"><div class="stathead"><span>کل مشتریان</span><span class="ico">♙</span></div><strong id="count">9</strong><small>تمام مشتریان ثبت‌شده</small></div>
+ <div class="stat"><div class="stathead"><span>سرورهای فعال</span><span class="ico">⌁</span></div><strong id="active" style="color:var(--green)">8</strong><small>سرویس‌های فعال</small></div>
+</section>
+<div class="layout">
+<section class="panel"><div class="head"><div><h3>لیست مشتریان و سرورها</h3><p>اطلاعات مشتری و وضعیت حجم</p></div><input class="search" id="search" placeholder="جستجوی نام یا شناسه..." oninput="render()"></div>
+<div class="tablewrap"><table><thead><tr><th>مشتری / شناسه</th><th>نوع شبکه</th><th>مصرف‌شده / حجم کل</th><th>وضعیت</th></tr></thead><tbody id="rows"><tr><td><div class="name">DeGUzman</div><div class="sub">WG-001</div><div class="sub volume-inline">مصرف‌شده: 5.52 GB | حجم کل: 10 GB</div></td><td><span class="network">TD-LTE</span></td><td class="meter"><div class="metertext">5.52 / 10 GB</div><div class="bar"><i style="width:55.199999999999996%"></i></div></td><td><span class="state">● فعال</span></td></tr><tr><td><div class="name">Frox</div><div class="sub">WG-002</div><div class="sub volume-inline">مصرف‌شده: 3.15 GB | حجم کل: 10 GB</div></td><td><span class="network">MCCi</span></td><td class="meter"><div class="metertext">3.15 / 10 GB</div><div class="bar"><i style="width:31.5%"></i></div></td><td><span class="state">● فعال</span></td></tr><tr><td><div class="name">TiTan</div><div class="sub">WG-003</div><div class="sub volume-inline">مصرف‌شده: 2.85 GB | حجم کل: 10 GB</div></td><td><span class="network">MCCi</span></td><td class="meter"><div class="metertext">2.85 / 10 GB</div><div class="bar"><i style="width:28.500000000000004%"></i></div></td><td><span class="state">● فعال</span></td></tr><tr><td><div class="name">Matrix</div><div class="sub">WG-004</div><div class="sub volume-inline">مصرف‌شده: 7.58 GB | حجم کل: 10 GB</div></td><td><span class="network">MCCi</span></td><td class="meter"><div class="metertext">7.58 / 10 GB</div><div class="bar"><i style="width:75.8%"></i></div></td><td><span class="state">● فعال</span></td></tr><tr><td><div class="name">Terror</div><div class="sub">WG-005</div><div class="sub volume-inline">مصرف‌شده: 10 GB | حجم کل: 10 GB</div></td><td><span class="network">Notactive</span></td><td class="meter"><div class="metertext">10 / 10 GB</div><div class="bar"><i style="width:100%"></i></div></td><td><span class="state off">● متوقف</span></td></tr><tr><td><div class="name">Kurd</div><div class="sub">WG-006</div><div class="sub volume-inline">مصرف‌شده: 3.2 GB | حجم کل: 10 GB</div></td><td><span class="network">MCCi</span></td><td class="meter"><div class="metertext">3.2 / 10 GB</div><div class="bar"><i style="width:32.0%"></i></div></td><td><span class="state">● فعال</span></td></tr><tr><td><div class="name">Troll</div><div class="sub">WG-007</div><div class="sub volume-inline">مصرف‌شده: 1.25 GB | حجم کل: 10 GB</div></td><td><span class="network">MCCi</span></td><td class="meter"><div class="metertext">1.25 / 10 GB</div><div class="bar"><i style="width:12.5%"></i></div></td><td><span class="state">● فعال</span></td></tr><tr><td><div class="name">Abolfazl</div><div class="sub">WG-008</div><div class="sub volume-inline">مصرف‌شده: 3.5 GB | حجم کل: 10 GB</div></td><td><span class="network">MCCi</span></td><td class="meter"><div class="metertext">3.5 / 10 GB</div><div class="bar"><i style="width:35.0%"></i></div></td><td><span class="state">● فعال</span></td></tr><tr><td><div class="name">sobhan</div><div class="sub">WG-009</div><div class="sub volume-inline">مصرف‌شده: 4.25 GB | حجم کل: 10 GB</div></td><td><span class="network">MCCi</span></td><td class="meter"><div class="metertext">4.25 / 10 GB</div><div class="bar"><i style="width:42.5%"></i></div></td><td><span class="state">● فعال</span></td></tr></tbody></table></div><div class="empty" id="empty" hidden>هنوز مشتری‌ای اضافه نشده است.</div></section>
+</div>
+
+
+<label class="drawer-shade" id="drawerShade" for="menuCheck" aria-label="بستن منو"></label>
+<aside class="drawer" id="sideDrawer" aria-hidden="true">
+  <div class="drawer-top">
+    <div><div class="drawer-kicker">DEGUZMAN / MENU</div><h3>Service Center</h3><p>مرکز خدمات و راهنمای مشتریان</p></div>
+    <label class="drawer-close" id="drawerClose" for="menuCheck" aria-label="Close menu">×</label>
+  </div>
+
+  <a class="drawer-item" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+    <span class="drawer-symbol">▶</span>
+    <span><strong>Installation & Server Setup</strong><small>(آموزش نصب و اجرای سرور)</small></span>
+    <b>↗</b>
+  </a>
+  
+  
+
+  <section class="faq-area">
+    <div class="faq-heading"><strong>Frequently Asked Questions</strong><small>(سؤالات متداول)</small></div>
+    <div id="faqList"></div>
+  </section>
+
+  <div class="drawer-contact">
+    <div class="drawer-kicker">CONTACT / ارتباط با ما</div>
+    <a href="https://t.me/Qyrvon" target="_blank" rel="noopener noreferrer"><span class="contact-platform">Telegram <small>برای خرید</small></span><span>@Qyrvon</span></a>
+    <a href="https://rubika.ir/QyrvonDeveloper" target="_blank" rel="noopener noreferrer"><span class="contact-platform">Rubika <small>برای خرید</small></span><span>@QyrvonDeveloper</span></a>
+  </div>
+</aside>
+
+<div class="footer">DEGUZMAN CONTROL CENTER · MANUAL CONFIGURATION</div>
+<div class="creator-signature"><span>crafted & managed by</span><strong>DeGuzMan</strong><i>— DEGUZMAN —</i></div>
+</main>
+
+<script>
+	/* =========================================================
+	تنظیمات مشتری‌ها - فقط این قسمت را برای تغییر اطلاعات ادیت کن.
+	total = حجم کل مشتری
+	used  = حجم مصرف‌شده تا امروز
+	مثال: امروز used را 2 بگذار؛ فردا اگر 1 گیگ دیگر مصرف شد، used را 3 کن.
+	برای اضافه کردن مشتری، یک آبجکت جدید با همین ساختار داخل آرایه قرار بده.
+	فرم افزودن مشتری در سایت وجود ندارد؛ فقط از همین بخش کد استفاده کن.
+	========================================================= */
+	
+
+
+	const CUSTOMERS = [
+	{ id: 1, name: "DeGUzman", code: "WG-001", network: "TD-LTE", total: 10, used: 5.52, status: "active" },
+	{ id: 2, name: "Frox", code: "WG-002", network: "MCCi", total: 10, used: 3.15, status: "active" },
+	{ id: 3, name: "TiTan", code: "WG-003", network: "MCCi", total: 10, used: 2.85, status: "active" },
+	{ id: 4, name: "Matrix", code: "WG-004", network: "MCCi", total: 10, used: 7.58, status: "active" },
+	{ id: 5, name: "Terror", code: "WG-005", network: "Notactive", total: 10, used: 10, status: "paused" },
+	{ id: 6, name: "Kurd", code: "WG-006", network: "MCCi", total: 10, used: 3.20, status: "active" },
+	{ id: 7, name: "Troll", code: "WG-007", network: "MCCi", total: 10, used: 1.25, status: "active" },
+	{ id: 8, name: "Abolfazl", code: "WG-008", network: "MCCi", total: 10, used: 3.5, status: "active" },
+	{ id: 9, name: "sobhan", code: "WG-009", network: "MCCi", total: 10, used: 4.25, status: "active" }
+	];
+
+	let customers = CUSTOMERS.map(c => ({...c}));
+
+	
+	const $=id=>document.getElementById(id);
+	const gb=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+	
+// لینک آموزش یوتیوب را در صورت داشتن کانال، در مقدار زیر جایگزین کن.
+const YOUTUBE_TUTORIAL_URL = "https://www.youtube.com/";
+
+// متن پرسش‌ها و پاسخ‌ها فقط از همین بخش قابل ویرایش است.
+const FAQ_ITEMS = [
+  {
+    question: "چطور سرویس را نصب و راه‌اندازی کنم؟",
+    answer: "لینک آموزش نصب را از بخش Installation & Server Setup باز کنید و مراحل ویدیویی را قدم‌به‌قدم انجام دهید."
+  },
+  {
+    question: "اگر اتصال برقرار نشد چه کاری انجام بدهم؟",
+    answer: "ابتدا اینترنت دستگاه و فعال بودن پروفایل WireGuard را بررسی کنید. اگر مشکل ادامه داشت، از بخش After-Sales Service به پشتیبانی پیام بدهید."
+  },
+  {
+    question: "چطور حجم باقی‌مانده یا وضعیت سرویس را پیگیری کنم؟",
+    answer: "وضعیت سرویس و اطلاعات حجم در همین صفحه نمایش داده می‌شود. برای بررسی یا راهنمایی بیشتر با پشتیبانی تماس بگیرید."
+  },
+  {
+    question: "تمدید یا خرید سرویس جدید چطور انجام می‌شود؟",
+    answer: "برای خرید یا تمدید، از لینک Telegram یا Rubika در همین منو پیام ارسال کنید."
+  }
+];
+
+const drawer = document.getElementById("sideDrawer");
+const shade = document.getElementById("drawerShade");
+const menuToggle = document.getElementById("menuToggle");
+
+function setDrawer(open) {
+  document.body.classList.toggle("drawer-open", open);
+  drawer.setAttribute("aria-hidden", String(!open));
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+// Reliable touch/click handling for Android browsers and in-app HTML viewers.
+menuToggle.addEventListener("click", event => {
+  event.preventDefault();
+  setDrawer(true);
+});
+document.getElementById("drawerClose").addEventListener("click", event => {
+  event.preventDefault();
+  setDrawer(false);
+});
+shade.addEventListener("click", () => setDrawer(false));
+document.addEventListener("click", event => {
+  if (event.target.closest && event.target.closest("#menuToggle")) setDrawer(true);
+  if (event.target.closest && event.target.closest("#drawerClose")) setDrawer(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") setDrawer(false);
+});
+
+document.querySelector('.drawer-item[href="https://www.youtube.com/"]').href = YOUTUBE_TUTORIAL_URL;
+
+const faqList = document.getElementById("faqList");
+FAQ_ITEMS.forEach((item, index) => {
+  const wrapper = document.createElement("div");
+  wrapper.className = "faq-item";
+  const question = document.createElement("button");
+  question.className = "faq-question";
+  question.type = "button";
+  const label = document.createElement("span");
+  label.textContent = item.question;
+  const plus = document.createElement("span");
+  plus.textContent = "+";
+  question.append(label, plus);
+  const answer = document.createElement("div");
+  answer.className = "faq-answer";
+  answer.textContent = item.answer;
+  question.addEventListener("click", () => wrapper.classList.toggle("open"));
+  wrapper.append(question, answer);
+  faqList.append(wrapper);
+});
+
+
+function render(){
+	const q=$('search').value.trim().toLowerCase(), rows=$('rows');rows.innerHTML='';
+	const list=customers.filter(c=>(c.name+' '+c.code+' '+c.network).toLowerCase().includes(q));
+	$('empty').hidden=list.length>0;
+	list.forEach(c=>{
+	const pct=c.total>0?Math.min(100,c.used/c.total*100):0, tr=document.createElement('tr');
+	let a=document.createElement('td');a.innerHTML='<div class="name"></div><div class="sub"></div><div class="sub volume-inline"></div>';a.querySelector('.name').textContent=c.name;a.querySelector('.sub').textContent=c.code;a.querySelector('.volume-inline').textContent='مصرف‌شده: '+gb(c.used)+' GB  |  حجم کل: '+gb(c.total)+' GB';tr.append(a);
+  a=document.createElement('td');let n=document.createElement('span');n.className='network';n.textContent=c.network;a.append(n);tr.append(a);
+  a=document.createElement('td');a.className='meter';a.innerHTML='<div class="metertext"></div><div class="bar"><i></i></div>';a.querySelector('.metertext').textContent=gb(c.used)+' / '+gb(c.total)+' GB';a.querySelector('i').style.width=pct+'%';tr.append(a);
+  a=document.createElement('td');let s=document.createElement('span');s.className='state'+(c.status==='active'?'':' off');s.textContent=c.status==='active'?'● فعال':'● متوقف';a.append(s);tr.append(a);
+  rows.append(tr);
+ });
+ $('count').textContent=customers.length;$('active').textContent=customers.filter(c=>c.status==='active').length;
+}
+function addCustomer(){
+ const name=$('newName').value.trim(),code=$('newCode').value.trim(),total=Number($('newTotal').value),used=Number($('newUsed').value);
+ if(!name||!code||!Number.isFinite(total)||!Number.isFinite(used)||total<0||used<0||used>total){alert('نام، شناسه و مقدار حجم را درست وارد کن.');return}
+ customers.push({id:Date.now(),name,code,network:$('newNetwork').value,total,used,status:'active'});
+ $('newName').value='';$('newCode').value='';$('newTotal').value=10;$('newUsed').value=0;render();
+}
+render();
+</script></body></html>
